@@ -86,7 +86,7 @@ jobs:
           } else {
             # Fallback: parse folder from the curl file directly (first non-numeric path segment)
             $curl = Get-Content "$env:TEMP\curl_input.txt" -Raw
-            $urlMatch = [regex]::Match($curl, "https?://[^/]+/([^/\s'""]+)")
+            $urlMatch = [regex]::Match($curl,'https?://[^/]+/([^/\s''"]+)')
             $folderName = if ($urlMatch.Success) { $urlMatch.Groups[1].Value } else { "endpoint" }
           }
 
