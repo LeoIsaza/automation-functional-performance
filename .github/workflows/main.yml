@@ -91,7 +91,7 @@ jobs:
           }
 
           Write-Host "📁 Folder detectado: $folderName"
-          echo "folder_name=$folderName" >> $env:GITHUB_OUTPUT
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "folder_name=$folderName"
 
       # -----------------------------------------------------------------------
       # 5. Show generated files
