@@ -1,0 +1,9 @@
+[
+  {
+    "case": "TESTCASE: Validar creación de usuario exitosa",
+    "name": "'Leonardo'",
+    "username": "'leoQA'",
+    "email": "'leo@test.com'",
+    "expectedStatus": 201
+  }
+]

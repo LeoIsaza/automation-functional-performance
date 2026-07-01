@@ -1,0 +1,12 @@
+[
+  {
+    "case": "TESTCASE: Validar consulta de usuario exitosa",
+    "userId": 1,
+    "expectedStatus": 200
+  },
+  {
+    "case": "TESTCASE: Validar que no se presente desbordamiento de variables",
+    "userId": 10,
+    "expectedStatus": 200
+  }
+]
