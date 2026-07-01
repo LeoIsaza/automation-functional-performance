@@ -83,14 +83,20 @@ jobs:
           $folderLine = $output | Select-String -Pattern "Estructura generada para '([^']+)'"
           if ($folderLine) {
             $folderName = $folderLine.Matches[0].Groups[1].Value
-          } else {
-            # Fallback: parse folder from the curl file directly (first non-numeric path segment)
-            $curl = Get-Content "$env:TEMP\curl_input.txt" -Raw
-            $urlMatch = [regex]::Match($curl,'https?://[^/]+/([^/\s''"]+)')
-            $folderName = if ($urlMatch.Success) { $urlMatch.Groups[1].Value } else { "endpoint" }
+          } 
+          else {
+          $curl = Get-Content "$env:TEMP\curl_input.txt" -Raw
+          $urlMatch = [regex]::Match($curl, 'https?://[^/]+/([^/\s''"]+)')
+          if ($urlMatch.Success) {
+          $folderName = $urlMatch.Groups[1].Value
+          }
+          else {
+          $folderName = "endpoint"
+          }
           }
 
-          Write-Host "📁 Folder detectado: $folderName"
+
+          Write-Host "Folder detectado: $folderName"
           Add-Content -Path $env:GITHUB_OUTPUT -Value "folder_name=$folderName"
 
       # -----------------------------------------------------------------------
