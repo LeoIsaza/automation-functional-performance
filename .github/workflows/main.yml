@@ -36,7 +36,7 @@ on:
 jobs:
   generate-and-run:
     name: Generate Tests & Run
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
 
     steps:
       # -----------------------------------------------------------------------
