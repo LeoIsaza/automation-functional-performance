@@ -73,9 +73,25 @@ jobs:
       # 4. Generate Karate feature structure
       # -----------------------------------------------------------------------
       - name: Generate Karate feature structure
+        id: generate
         shell: powershell
         run: |
-          java -cp ".github\scripts\out" GenerateFeature --curl-file "$env:TEMP\curl_input.txt"
+          $output = java -cp ".github\scripts\out" GenerateFeature --curl-file "$env:TEMP\curl_input.txt"
+          Write-Host $output
+
+          # Extract folder name from generator output line: "✅ Estructura generada para 'users'"
+          $folderLine = $output | Select-String -Pattern "Estructura generada para '([^']+)'"
+          if ($folderLine) {
+            $folderName = $folderLine.Matches[0].Groups[1].Value
+          } else {
+            # Fallback: parse folder from the curl file directly (first non-numeric path segment)
+            $curl = Get-Content "$env:TEMP\curl_input.txt" -Raw
+            $urlMatch = [regex]::Match($curl, "https?://[^/]+/([^/\s'""]+)")
+            $folderName = if ($urlMatch.Success) { $urlMatch.Groups[1].Value } else { "endpoint" }
+          }
+
+          Write-Host "📁 Folder detectado: $folderName"
+          echo "folder_name=$folderName" >> $env:GITHUB_OUTPUT
 
       # -----------------------------------------------------------------------
       # 5. Show generated files
@@ -87,14 +103,17 @@ jobs:
           Get-ChildItem -Recurse src\test\java\integration\features | Where-Object { !$_.PSIsContainer } | Select-Object FullName
 
       # -----------------------------------------------------------------------
-      # 6. Run Karate tests (optional)
+      # 6. Run only the generated tests (by tag)
       # -----------------------------------------------------------------------
       - name: Run Karate tests
         if: ${{ github.event.inputs.run_tests == 'true' }}
         shell: powershell
         run: |
+          $tag = "@${{ steps.generate.outputs.folder_name }}Services"
+          Write-Host "🏷️ Ejecutando solo tests con tag: $tag"
           mvn test `
             "-Dkarate.env=${{ github.event.inputs.karate_env }}" `
+            "-Dkarate.options=--tags $tag" `
             --no-transfer-progress `
             -B
         continue-on-error: true
