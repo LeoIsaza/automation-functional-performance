@@ -1,4 +1,5 @@
 {
+  "urlPayments": "https://api.ejemplo.com",
   "opclrmaUrl": "http://dominio-prod-opclrma.com:7005",
   "urlUsers":"https://jsonplaceholder.typicode.com",
   "urlExternalIncomingTransfers":"https://integracion-cmrmx-qa.fif.tech",

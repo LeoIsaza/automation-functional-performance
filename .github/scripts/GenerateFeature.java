@@ -326,7 +326,7 @@ public class GenerateFeature {
         String content = "@" + folder + "Services\n"
             + "Feature: Test API " + action + " " + entity + "\n\n"
             + "  Background:\n"
-            + "    * url url" + entity + "\n"
+            + "    * url url" + pascal(folder) + "\n"
             + "    And def " + action + entity + "Body = read('classpath:integration/features/" + folder + "/functional/request/" + action + entity + "Body.json')\n\n"
             + "  Scenario Outline: " + pascal(action) + " new " + entity.toLowerCase() + " _ <case>\n"
             + "    Given path '" + folder + "'\n"
@@ -360,7 +360,7 @@ public class GenerateFeature {
         String content = "@" + folder + "Services\n"
             + "Feature: Test Structure " + action + " " + entity + "\n\n"
             + "  Background:\n"
-            + "    * url url" + entity + "\n"
+            + "    * url url" + pascal(folder) + "\n"
             + "    And def " + action + entity + "Body = read('classpath:integration/features/" + folder + "/functional/request/" + action + entity + "Body.json')\n\n"
             + "  Scenario Outline: " + pascal(action) + " " + entity.toLowerCase() + " structure validation _ <case>\n"
             + "    Given path '" + folder + "'\n"
@@ -418,7 +418,7 @@ public class GenerateFeature {
 
         String content = "Feature: Performance Test API " + action + " " + entity + "\n\n"
             + "  Background:\n"
-            + "    * url url" + entity + "\n"
+            + "    * url url" + pascal(folder) + "\n"
             + "    And def " + action + entity + "Body = read('classpath:integration/features/" + folder + "/functional/request/" + action + entity + "Body.json')\n"
             + "    * def util = Java.type('integration.Utils')\n\n"
             + "  @performance=" + action + entity + "\n"
@@ -471,7 +471,7 @@ public class GenerateFeature {
         String content = "@" + folder + "Services\n"
             + "Feature: Test API Get " + entity + "\n\n"
             + "  Background:\n"
-            + "    * url url" + entity + "\n\n"
+            + "    * url url" + pascal(folder) + "\n\n"
             + "  Scenario Outline: Get " + entity.toLowerCase() + " by ID _ <case>\n"
             + "    Given path '" + folder + "', <entityId>\n"
             + headerLines(headers, "    ") + "\n"
@@ -521,7 +521,7 @@ public class GenerateFeature {
         String content = "@" + folder + "Services\n"
             + "Feature: Test Structure Get " + entity + "\n\n"
             + "  Background:\n"
-            + "    * url url" + entity + "\n\n"
+            + "    * url url" + pascal(folder) + "\n\n"
             + "  Scenario Outline: Get " + entity.toLowerCase() + " structure validation _ <case>\n"
             + "    Given path '" + folder + "', <entityId>\n"
             + headerLines(headers, "    ") + "\n"
@@ -553,7 +553,7 @@ public class GenerateFeature {
 
         String content = "Feature: Performance Test API Get " + entity + "\n\n"
             + "  Background:\n"
-            + "    * url url" + entity + "\n"
+            + "    * url url" + pascal(folder) + "\n"
             + "    * def util = Java.type('integration.Utils')\n\n"
             + "  @performance=" + action + entity + "\n"
             + "  Scenario: Performance Get " + entity + "\n"
@@ -608,9 +608,9 @@ public class GenerateFeature {
     // -------------------------------------------------------------------------
     @SuppressWarnings("unchecked")
     static void updateEnvFiles(Map<String, Object> ctx) throws IOException {
-        String entity  = (String) ctx.get("entity");
+        String folder2 = (String) ctx.get("folderName");
         String baseUrl = (String) ctx.get("baseUrl");
-        String key     = "url" + entity;
+        String key     = "url" + pascal(folder2);
 
         File envDir = new File(ENV_DIR);
         if (!envDir.exists()) return;
