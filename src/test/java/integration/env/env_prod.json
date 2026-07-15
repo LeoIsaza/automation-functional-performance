@@ -1,10 +1,13 @@
 {
   "opclrmaUrl": "http://dominio-prod-opclrma.com:7005",
+  "urlUsers":"https://jsonplaceholder.typicode.com",
+  "urlExternalIncomingTransfers":"https://integracion-cmrmx-qa.fif.tech",
 
 
   "data" : {
     "usuario" : "Leonardo",
-    "password" : "Sophos.2025"
+    "password" : "Sophos.2025",
+    "token" : ""
 
   }
 }

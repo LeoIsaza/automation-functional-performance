@@ -111,13 +111,17 @@ Archivo: `src/test/java/simulations/<FOLDER_NAME>/<ActionPascal>Simulation.scala
 - `maxDuration(5.minutes)`
 - `protocol.runner.karateEnv("perf")`
 
-### 7. Actualizar archivos de ambiente
+### 7. Actualizar archivos de ambiente ⚠️ OBLIGATORIO
 
-Agregar `"url<FolderNamePascal>": "<BASE_URL>"` en **todos** los env files:
+**SIEMPRE** verificar y agregar `"url<FolderNamePascal>": "<BASE_URL>"` en los 4 env files, incluso si la carpeta ya existía de ejecuciones anteriores. Leer el contenido actual antes de editar para no duplicar.
+
+Archivos a actualizar:
 - `src/test/java/integration/env/env_qa.json`
 - `src/test/java/integration/env/env_dev.json`
 - `src/test/java/integration/env/env_performance.json`
 - `src/test/java/integration/env/env_prod.json`
+
+Si la clave ya existe → no modificar. Si no existe → agregar junto a las otras `url*`.
 
 ### 8. Resumen final
 
