@@ -1,0 +1,37 @@
+[
+  {
+    "case": "TESTCASE: Validar create con name nulo",
+    "name": "null",
+    "username": "'leoQA'",
+    "email": "'leo@test.com'",
+    "expectedStatus": 201
+  },
+  {
+    "case": "TESTCASE: Validar create con username nulo",
+    "name": "'Leonardo'",
+    "username": "null",
+    "email": "'leo@test.com'",
+    "expectedStatus": 201
+  },
+  {
+    "case": "TESTCASE: Validar create con email nulo",
+    "name": "'Leonardo'",
+    "username": "'leoQA'",
+    "email": "null",
+    "expectedStatus": 201
+  },
+  {
+    "case": "TESTCASE: Validar create con campos vacíos",
+    "name": "''",
+    "username": "''",
+    "email": "''",
+    "expectedStatus": 201
+  },
+  {
+    "case": "TESTCASE: Validar create con campos nulos",
+    "name": "null",
+    "username": "null",
+    "email": "null",
+    "expectedStatus": 201
+  }
+]
