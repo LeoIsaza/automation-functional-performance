@@ -1,0 +1,99 @@
+[ {
+  "idAzure" : "",
+  "feature" : "naturalPerson",
+  "testCase" : "FIELD - maternalLastName",
+  "headers" : {
+    "content-type" : "application/json"
+  },
+  "campo" : "maternalLastName",
+  "status" : 400,
+  "response" : {
+    "fcubs_error_resp" : "#array",
+    "customer_full" : "#object",
+    "fcubs_warning_resp" : "#array"
+  }
+}, {
+  "idAzure" : "",
+  "feature" : "naturalPerson",
+  "testCase" : "FIELD - names",
+  "headers" : {
+    "content-type" : "application/json"
+  },
+  "campo" : "names",
+  "status" : 400,
+  "response" : {
+    "fcubs_error_resp" : "#array",
+    "customer_full" : "#object",
+    "fcubs_warning_resp" : "#array"
+  }
+}, {
+  "idAzure" : "",
+  "feature" : "naturalPerson",
+  "testCase" : "FIELD - documentType",
+  "headers" : {
+    "content-type" : "application/json"
+  },
+  "campo" : "documentType",
+  "status" : 400,
+  "response" : {
+    "fcubs_error_resp" : "#array",
+    "customer_full" : "#object",
+    "fcubs_warning_resp" : "#array"
+  }
+}, {
+  "idAzure" : "",
+  "feature" : "naturalPerson",
+  "testCase" : "FIELD - documentNumber",
+  "headers" : {
+    "content-type" : "application/json"
+  },
+  "campo" : "documentNumber",
+  "status" : 400,
+  "response" : {
+    "fcubs_error_resp" : "#array",
+    "customer_full" : "#object",
+    "fcubs_warning_resp" : "#array"
+  }
+}, {
+  "idAzure" : "",
+  "feature" : "naturalPerson",
+  "testCase" : "FIELD - documentComplement",
+  "headers" : {
+    "content-type" : "application/json"
+  },
+  "campo" : "documentComplement",
+  "status" : 400,
+  "response" : {
+    "fcubs_error_resp" : "#array",
+    "customer_full" : "#object",
+    "fcubs_warning_resp" : "#array"
+  }
+}, {
+  "idAzure" : "",
+  "feature" : "naturalPerson",
+  "testCase" : "FIELD - documentExtension",
+  "headers" : {
+    "content-type" : "application/json"
+  },
+  "campo" : "documentExtension",
+  "status" : 400,
+  "response" : {
+    "fcubs_error_resp" : "#array",
+    "customer_full" : "#object",
+    "fcubs_warning_resp" : "#array"
+  }
+}, {
+  "idAzure" : "",
+  "feature" : "naturalPerson",
+  "testCase" : "FIELD - paternalLastName",
+  "headers" : {
+    "content-type" : "application/json"
+  },
+  "campo" : "paternalLastName",
+  "status" : 400,
+  "response" : {
+    "fcubs_error_resp" : "#array",
+    "customer_full" : "#object",
+    "fcubs_warning_resp" : "#array"
+  }
+} ]

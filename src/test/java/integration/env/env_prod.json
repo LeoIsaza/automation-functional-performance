@@ -1,14 +1,12 @@
 {
   "urlPayments": "https://api.ejemplo.com",
   "opclrmaUrl": "http://dominio-prod-opclrma.com:7005",
-  "urlUsers":"https://jsonplaceholder.typicode.com",
-  "urlExternalIncomingTransfers":"https://integracion-cmrmx-qa.fif.tech",
-
-
-  "data" : {
-    "usuario" : "Leonardo",
-    "password" : "Sophos.2025",
-    "token" : ""
-
-  }
+  "urlUsers": "https://jsonplaceholder.typicode.com",
+  "urlExternalIncomingTransfers": "https://integracion-cmrmx-qa.fif.tech",
+  "data": {
+    "usuario": "Leonardo",
+    "password": "Sophos.2025",
+    "token": ""
+  },
+  "pathNaturalPerson": "http://prodryn03/negativefile/api/v1/verification/natural-person"
 }

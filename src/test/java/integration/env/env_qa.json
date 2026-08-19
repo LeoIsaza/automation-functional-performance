@@ -1,14 +1,13 @@
 {
   "urlPayments": "https://api.ejemplo.com",
   "urlService": "http://200.14.169.120:9053/ServicioFlexCubo-ServicioFlexCubo-context-root/ServicioFlexCuboPort",
-  "urlCustomers":"https://jsonplaceholder.typicode.com",
-  "urlUsers":"https://jsonplaceholder.typicode.com",
-  "urlExternalIncomingTransfers":"https://integracion-cmrmx-qa.fif.tech",
-
-  "data" : {
-    "usuario" : "LeonardoQA",
-    "password" : "Sophos.2025",
-    "token" : ""
-
-  }
+  "urlCustomers": "https://jsonplaceholder.typicode.com",
+  "urlUsers": "https://jsonplaceholder.typicode.com",
+  "urlExternalIncomingTransfers": "https://integracion-cmrmx-qa.fif.tech",
+  "data": {
+    "usuario": "LeonardoQA",
+    "password": "Sophos.2025",
+    "token": ""
+  },
+  "pathNaturalPerson": "http://qaryn03/negativefile/api/v1/verification/natural-person"
 }
