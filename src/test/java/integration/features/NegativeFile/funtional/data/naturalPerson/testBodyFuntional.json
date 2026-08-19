@@ -1,0 +1,9 @@
+[ {
+  "idAzure" : "",
+  "feature" : "naturalPerson",
+  "testCase" : "CASO EXITOSO FUNCIONAL",
+  "headers" : {
+    "content-type" : "application/json"
+  },
+  "status" : 200
+} ]
