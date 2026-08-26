@@ -1,0 +1,16 @@
+[ {
+  "idAzure" : "",
+  "feature" : "DigitarConsumo",
+  "testCase" : "CASO EXITOSO FUNCIONAL",
+  "headers" : {
+    "authorization" : "Basic U0lHTl9VU0VSOiFQQVNTX0FQUC1NT05JVE9SSU5H",
+    "nombreservidorip" : "172.31.93.16",
+    "channel" : "YAPE",
+    "content-type" : "application/json",
+    "matriculausuario" : "T25231",
+    "nombreaplicacion" : "YAPE",
+    "passwordusuario" : "123abc",
+    "token" : "BA7CBA2E-5926-4724-83CF-E5C3E2AAAE6A"
+  },
+  "status" : 200
+} ]
